@@ -10,7 +10,7 @@ spec:
     owner: ClementTsang
   file:
     url: https://github.com/ClementTsang/bottom/releases/download/{{ .Version }}
-    src: bottom_{{ .Arch }}-unknown-{{ .Os }}-gnu.tar.gz
+    src: bottom_{{ .Arch }}-{{ .Os }}.tar.gz
     binaryPath: "."
     binary: btm
     mode: archive
@@ -21,6 +21,7 @@ spec:
     format: sha256
   available:
     os:
-      linux: linux
+      linux: unknown-linux-gnu
+      darwin: apple-darwin
     arch:
       amd64: x86_64
