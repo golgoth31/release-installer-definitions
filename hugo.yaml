@@ -10,10 +10,10 @@ spec:
     owner: gohugoio
   file:
     url: https://github.com/gohugoio/hugo/releases/download/{{ .Version }}
-    src: hugo_extended_{{ trimPrefix "v" .Version }}_{{ .Os }}-{{ .Arch }}.tar.gz
+    src: '{{ if eq .Os "windows" }}hugo_{{ trimPrefix "v" .Version }}_windows-{{ .Arch }}.zip{{ else if eq .Os "darwin" }}hugo_{{ trimPrefix "v" .Version }}_darwin-universal.pkg{{ else }}hugo_{{ trimPrefix "v" .Version }}_{{ .Os }}-{{ .Arch }}.tar.gz{{ end }}'
     binaryPath: "."
     binary: hugo
-    mode: archive
+    mode: '{{ if eq .Os "darwin" }}pkg{{ else }}archive{{ end }}'
   checksum:
     check: true
     url: https://github.com/gohugoio/hugo/releases/download/{{ .Version }}
@@ -21,10 +21,9 @@ spec:
     format: sha256
   available:
     os:
-      linux: Linux
-      darwin: macOS
-      windows: Windows
+      linux: linux
+      darwin: darwin
+      windows: windows
     arch:
-      amd64: 64bit
-      i386: 32bit
-      arm64: ARM64
+      amd64: amd64
+      arm64: arm64
